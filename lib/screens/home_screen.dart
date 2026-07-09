@@ -1,3 +1,4 @@
+import 'dart:html' as html;
 import 'package:flutter/material.dart';
 import '../models/wallpaper_model.dart';
 import '../services/api_service.dart';
@@ -14,6 +15,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   List<Wallpaper> wallpapers = [];
   bool loading = false;
+
+  void downloadWebImage(String url) {
+    final anchor = html.AnchorElement(href: url)
+      ..setAttribute('download', 'wallpaper.jpg')
+      ..click();
+  }
 
   Future<void> search() async {
     if (controller.text.trim().isEmpty) return;
@@ -33,8 +40,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    controller.text = "Nature";
-    search();
   }
 
   @override
@@ -80,9 +85,33 @@ class _HomeScreenState extends State<HomeScreen> {
                         padding: const EdgeInsets.all(8),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(20),
-                          child: Image.network(
-                            wallpapers[index].imageUrl,
-                            fit: BoxFit.cover,
+                          child: Stack(
+                            children: [
+                              Positioned.fill(
+                                child: Image.network(
+                                  wallpapers[index].imageUrl,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              Positioned(
+                                right: 10,
+                                bottom: 10,
+                                child: CircleAvatar(
+                                  backgroundColor: Colors.black54,
+                                  child: IconButton(
+                                    icon: const Icon(
+                                      Icons.download,
+                                      color: Colors.white,
+                                    ),
+                                    onPressed: () {
+                                      downloadWebImage(
+                                        wallpapers[index].imageUrl,
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       );
