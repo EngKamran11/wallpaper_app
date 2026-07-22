@@ -13,7 +13,11 @@ class WallpaperApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Wallpaper App',
-      theme: ThemeData.dark(),
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        colorSchemeSeed: const Color(0xFF8B5CF6),
+        useMaterial3: true,
+      ),
       home: const HomeScreen(),
     );
   }
